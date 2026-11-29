@@ -2,8 +2,8 @@
 
 [![CVE](https://img.shields.io/badge/CVE-PENDING-lightgrey)](https://github.com/taalsa/Agent-Zero-text_editor)
 [![CVSS](https://img.shields.io/badge/CVSS_3.1-7.4_High-orange)](https://www.first.org/cvss/specification-document)
-[![CWE-22](https://img.shields.io/badge/CWE-22-Path_Traversal-red)](https://cwe.mitre.org/data/definitions/22.html)
-[![CWE-73](https://img.shields.io/badge/CWE-73-External_Control_of_File_Name_Path-red)](https://cwe.mitre.org/data/definitions/73.html)
+[![CWE-22](https://img.shields.io/badge/CWE-22-red)](https://cwe.mitre.org/data/definitions/22.html)
+[![CWE-73](https://img.shields.io/badge/CWE-73-red)](https://cwe.mitre.org/data/definitions/73.html)
 [![Status](https://img.shields.io/badge/status-draft-yellow)](https://github.com/taalsa/Agent-Zero-text_editor)
 
 > **Vulnerability:** The `read` action of Agent Zero's built-in `text_editor` plugin performs no path confinement on the LLM-supplied path — absolute paths take effect directly. `read_file` only calls `os.path.expanduser()` (file_ops.py:93), then `open(path, 'rb')` (:27) / `open(path, 'r')` (:108) reads an arbitrary file, and the content is echoed back to the LLM and ultimately to the user.
